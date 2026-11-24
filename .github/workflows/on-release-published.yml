@@ -17,10 +17,6 @@ on:
         type: string
         required: false
         default: "27"
-    secrets:
-      hex-api-key:
-        description: "Hex.pm API key"
-        required: true
 
 permissions:
   contents: read
@@ -28,16 +24,18 @@ permissions:
 jobs:
   hex-publish:
     runs-on: ubuntu-latest
+    environment: hex
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
 
-      - uses: georgeguimaraes/workflows/actions/elixir-setup@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
+      - uses: georgeguimaraes/workflows/actions/elixir-setup@715ffa3f9e4b746039035818098617a6433ef1e2 # v2.0.0
         with:
           elixir-version: ${{ inputs.elixir-version }}
           otp-version: ${{ inputs.otp-version }}
 
-      - uses: georgeguimaraes/workflows/actions/hex-publish@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
-        with:
-          hex-api-key: ${{ secrets.hex-api-key }}
+      - uses: georgeguimaraes/workflows/actions/hex-publish@715ffa3f9e4b746039035818098617a6433ef1e2 # v2.0.0
