@@ -13,7 +13,7 @@ Runs [release-please](https://github.com/googleapis/release-please) to create re
 ```yaml
 jobs:
   release-please:
-    uses: georgeguimaraes/workflows/.github/workflows/release-please.yml@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/release-please.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
 ```
 
 Expects `release-please-config.json` and `.release-please-manifest.json` in your repo.
@@ -25,14 +25,21 @@ Checks out a release tag and publishes the package to Hex.pm.
 ```yaml
 jobs:
   hex-publish:
-    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
     with:
       tag: v1.2.3            # required
       elixir-version: "1.18" # optional, default: 1.18
       otp-version: "27"      # optional, default: 27
-    secrets:
-      hex-api-key: ${{ secrets.HEX_API_KEY }}
 ```
+
+The job runs in the `hex` GitHub environment and gets an OIDC token. Hex exchanges this token for a short-lived publish token. Before the first release with this workflow, do these steps:
+
+1. Open the package on hex.pm and go to Settings, Workload identities.
+2. Add the repository, the calling workflow file (for example `release-please.yml`) and the environment `hex`.
+3. Give the calling job the `id-token: write` permission.
+4. Remove the `HEX_API_KEY` secret. A set key takes precedence over the workload identity.
+
+A workload identity cannot publish the first release of a new package. Publish that release from your machine.
 
 ## Composite Actions
 
@@ -41,7 +48,7 @@ jobs:
 Sets up Elixir/OTP, restores dependency cache, and runs `mix deps.get`.
 
 ```yaml
-- uses: georgeguimaraes/workflows/actions/elixir-setup@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
+- uses: georgeguimaraes/workflows/actions/elixir-setup@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
   with:
     otp-version: "27"      # optional, default: 27
     elixir-version: "1.18" # optional, default: 1.18
@@ -49,12 +56,10 @@ Sets up Elixir/OTP, restores dependency cache, and runs `mix deps.get`.
 
 ### hex-publish
 
-Publishes an Elixir package to Hex.pm.
+Publishes an Elixir package to Hex.pm with a Hex workload identity. The job needs the `id-token: write` permission and an environment that the workload identity names.
 
 ```yaml
-- uses: georgeguimaraes/workflows/actions/hex-publish@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
-  with:
-    hex-api-key: ${{ secrets.HEX_API_KEY }}
+- uses: georgeguimaraes/workflows/actions/hex-publish@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
 ```
 
 ## Example: Elixir Release Workflow
@@ -86,9 +91,10 @@ jobs:
   hex-publish:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0895359397b7e82725d0dce6d5fc2af8068a6ea1 # v1.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+    permissions:
+      contents: read
+      id-token: write
     with:
       tag: ${{ needs.release-please.outputs.tag_name }}
-    secrets:
-      hex-api-key: ${{ secrets.HEX_API_KEY }}
 ```
