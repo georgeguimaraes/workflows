@@ -13,7 +13,7 @@ Runs [release-please](https://github.com/googleapis/release-please) to create re
 ```yaml
 jobs:
   release-please:
-    uses: georgeguimaraes/workflows/.github/workflows/release-please.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/release-please.yml@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
 ```
 
 Expects `release-please-config.json` and `.release-please-manifest.json` in your repo.
@@ -25,7 +25,7 @@ Checks out a release tag and publishes the package to Hex.pm.
 ```yaml
 jobs:
   hex-publish:
-    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
     with:
       tag: v1.2.3            # required
       elixir-version: "1.18" # optional, default: 1.18
@@ -53,7 +53,7 @@ A workload identity cannot publish the first release of a new package. Publish t
 Sets up Elixir/OTP, restores dependency cache, and runs `mix deps.get`.
 
 ```yaml
-- uses: georgeguimaraes/workflows/actions/elixir-setup@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+- uses: georgeguimaraes/workflows/actions/elixir-setup@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
   with:
     otp-version: "27"      # optional, default: 27
     elixir-version: "1.18" # optional, default: 1.18
@@ -64,7 +64,7 @@ Sets up Elixir/OTP, restores dependency cache, and runs `mix deps.get`.
 Publishes an Elixir package to Hex.pm with a Hex workload identity. The job needs the `id-token: write` permission and an environment that the workload identity names.
 
 ```yaml
-- uses: georgeguimaraes/workflows/actions/hex-publish@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+- uses: georgeguimaraes/workflows/actions/hex-publish@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
 ```
 
 ## Example: Elixir Release Workflow
@@ -96,7 +96,7 @@ jobs:
   hex-publish:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
     permissions:
       contents: read
       id-token: write
