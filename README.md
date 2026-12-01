@@ -30,7 +30,12 @@ jobs:
       tag: v1.2.3            # required
       elixir-version: "1.18" # optional, default: 1.18
       otp-version: "27"      # optional, default: 27
+      build-env: |           # optional, one KEY=VALUE per line
+        CC=clang
+        CXX=clang++
 ```
+
+`mix hex.publish` builds the docs, so it compiles the package and its dependencies. `build-env` sets environment variables for that build, for example a compiler for a dependency with a NIF.
 
 The job runs in the `hex` GitHub environment and gets an OIDC token. Hex exchanges this token for a short-lived publish token. Before the first release with this workflow, do these steps:
 

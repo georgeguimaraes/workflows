@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: "27"
+      build-env:
+        description: "Environment variables for the build, one KEY=VALUE per line (e.g., CC=clang)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -32,6 +37,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
+
+      - name: Set the build environment
+        if: ${{ inputs.build-env != '' }}
+        shell: bash
+        env:
+          BUILD_ENV: ${{ inputs.build-env }}
+        run: printf '%s\n' "$BUILD_ENV" >> "$GITHUB_ENV"
 
       - uses: georgeguimaraes/workflows/actions/elixir-setup@715ffa3f9e4b746039035818098617a6433ef1e2 # v2.0.0
         with:
