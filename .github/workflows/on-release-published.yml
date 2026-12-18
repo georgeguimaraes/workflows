@@ -45,7 +45,7 @@ jobs:
           BUILD_ENV: ${{ inputs.build-env }}
         run: printf '%s\n' "$BUILD_ENV" >> "$GITHUB_ENV"
 
-      - uses: georgeguimaraes/workflows/actions/elixir-setup@715ffa3f9e4b746039035818098617a6433ef1e2 # v2.0.0
+      - uses: georgeguimaraes/workflows/actions/elixir-setup@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
         with:
           elixir-version: ${{ inputs.elixir-version }}
           otp-version: ${{ inputs.otp-version }}
